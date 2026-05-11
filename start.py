@@ -1586,8 +1586,10 @@ if __name__ == '__main__':
                 rpc = int(argv[6])
                 timer = int(argv[7])
                 proxy_ty = int(argv[3].strip())
-                proxy_li = Path(__dir__ / "files/proxies/" /
-                                argv[5].strip())
+                __proxy_base = Path(__dir__ / "files/proxies/").resolve()
+                proxy_li = Path(__proxy_base / argv[5].strip()).resolve()
+                if not proxy_li.is_relative_to(__proxy_base):
+                    exit("Path traversal detected")
                 useragent_li = Path(__dir__ / "files/useragent.txt")
                 referers_li = Path(__dir__ / "files/referers.txt")
                 bombardier_path = Path.home() / "go/bin/bombardier"
@@ -1666,7 +1668,10 @@ if __name__ == '__main__':
                 if len(argv) >= 6:
                     argfive = argv[5].strip()
                     if argfive:
-                        refl_li = Path(__dir__ / "files" / argfive)
+                        __refl_base = Path(__dir__ / "files").resolve()
+                        refl_li = Path(__refl_base / argfive).resolve()
+                        if not refl_li.is_relative_to(__refl_base):
+                            exit("Path traversal detected")
                         if method in {"NTP", "DNS", "RDP", "CHAR", "MEM", "CLDAP", "ARD"}:
                             if not refl_li.exists():
                                 exit("The reflector file doesn't exist")
@@ -1680,7 +1685,10 @@ if __name__ == '__main__':
                             if len(argv) == 8:
                                 logger.setLevel("DEBUG")
                             proxy_ty = int(argfive)
-                            proxy_li = Path(__dir__ / "files/proxies" / argv[6].strip())
+                            __proxy_base2 = Path(__dir__ / "files/proxies").resolve()
+                            proxy_li = Path(__proxy_base2 / argv[6].strip()).resolve()
+                            if not proxy_li.is_relative_to(__proxy_base2):
+                                exit("Path traversal detected")
                             proxies = handleProxyList(con, proxy_li, proxy_ty)
                             if method not in {"MINECRAFT", "MCBOT", "TCP", "CPS", "CONNECTION"}:
                                 exit("this method cannot use for layer4 proxy")
