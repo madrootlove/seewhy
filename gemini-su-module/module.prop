@@ -1,0 +1,6 @@
+id=gemini_su
+name=Gemini SU
+version=v1.0
+versionCode=1
+author=Gemini
+description=A Magisk module that provides a WebUI and MCP server with root access for Gemini API assistance.
