@@ -1611,9 +1611,9 @@ if __name__ == '__main__':
                     exit("The Referer file doesn't exist ")
 
                 uagents = set(a.strip()
-                              for a in useragent_li.open("r+").readlines())
+                              for a in useragent_li.open("r+"))
                 referers = set(a.strip()
-                               for a in referers_li.open("r+").readlines())
+                               for a in referers_li.open("r+"))
 
                 if not uagents: exit("Empty Useragent File ")
                 if not referers: exit("Empty Referer File ")
