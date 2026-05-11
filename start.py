@@ -1497,12 +1497,14 @@ class ToolsConsole:
 
         return Info
 
-    # noinspection PyUnreachableCode
     @staticmethod
     def info(domain):
-        with suppress(Exception), get(f"https://ipwhois.app/json/{domain}/") as s:
-            return s.json()
-        return {"success": False}
+        try:
+            with get(f"https://ipwhois.app/json/{domain}/") as s:
+                return s.json()
+        except Exception as e:
+            logger.error(f"Failed to get info for {domain}: {e}")
+            return {"success": False}
 
 
 def handleProxyList(con, proxy_li, proxy_ty, url=None):
