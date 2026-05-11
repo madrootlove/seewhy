@@ -1672,8 +1672,8 @@ if __name__ == '__main__':
                                 exit("The reflector file doesn't exist")
                             if len(argv) == 7:
                                 logger.setLevel("DEBUG")
-                            ref = set(a.strip()
-                                      for a in Tools.IP.findall(refl_li.open("r").read()))
+                            with refl_li.open("r") as f:
+                                ref = set(a.strip() for line in f for a in Tools.IP.findall(line))
                             if not ref: exit("Empty Reflector File ")
 
                         elif argfive.isdigit() and len(argv) >= 7:
