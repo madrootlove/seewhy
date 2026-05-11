@@ -1529,10 +1529,7 @@ def handleProxyList(con, proxy_li, proxy_ty, url=None):
                     "Proxy Check failed, Your network may be the problem"
                     " | The target may not be available."
                 )
-            stringBuilder = ""
-            for proxy in Proxies:
-                stringBuilder += (proxy.__str__() + "\n")
-            wr.write(stringBuilder)
+            wr.write("\n".join(proxy.__str__() for proxy in Proxies) + "\n")
 
     proxies = ProxyUtiles.readFromFile(proxy_li)
     if proxies:
